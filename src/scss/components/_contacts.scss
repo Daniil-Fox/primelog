@@ -1,0 +1,88 @@
+.contacts {
+  position: relative;
+  padding: 0 !important;
+  margin: 15rem 0;
+  min-height: 80vh;
+  &__container {
+    display: flex;
+    gap: 6rem;
+
+    @include mobile {
+      flex-direction: column-reverse;
+      gap: 2rem;
+    }
+  }
+
+  &__content {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 58.5rem;
+
+    @include mobile {
+      padding: 5rem;
+      border-radius: 2rem;
+      background-color: #f7f7f7;
+    }
+  }
+  &__title {
+    margin-bottom: 5rem;
+    @include mobile {
+      order: 5;
+      margin-bottom: 2.4rem;
+    }
+  }
+  &__map {
+    position: absolute;
+    width: 50.4%;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background-color: #ccc;
+    overflow: hidden;
+    & > * {
+      position: absolute !important;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+    }
+    @include mobile {
+      min-height: 44rem;
+    }
+  }
+}
+
+.contacts__data {
+  font-style: normal;
+  * {
+    font-size: 2.2rem;
+    font-weight: 300;
+  }
+
+  a {
+    font-weight: 500;
+  }
+
+  &-item:not(:last-child) {
+    margin-bottom: 5rem;
+
+    @include mobile {
+      margin-bottom: 3rem;
+    }
+
+    p:not(:last-child) {
+      margin-bottom: 0.2em;
+    }
+  }
+}
+
+.marker-container {
+  display: block;
+  background-image: url("./../img/svg/placemark.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 8rem;
+  height: 8rem;
+  transform: translate(-50%, -50%);
+}

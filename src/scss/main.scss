@@ -20,3 +20,21 @@
 @import "./components/works";
 @import "./components/marquee";
 @import "./components/blog";
+@import "./components/faq";
+@import "./components/form";
+@import "./components/cta";
+@import "./components/contacts";
+
+.mob {
+  display: none;
+  @include mobile {
+    display: block;
+  }
+}
+
+.nomob {
+  display: block;
+  @include mobile {
+    display: none;
+  }
+}

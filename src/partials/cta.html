@@ -1,0 +1,51 @@
+<section class="cta bg-accent">
+  <div class="container">
+    <div class="cta__container">
+      <div class="cta__img">
+        <picture>
+          <source
+            srcset="./img/cta-mob.webp"
+            type="image/webp"
+            media="(max-width: 576px)"
+          />
+          <img
+            loading="lazy"
+            src="./img/cta.webp"
+            class="image"
+            width="858"
+            height="850"
+            alt=""
+          />
+        </picture>
+      </div>
+
+      <div class="cta__content">
+        <h2 class="cta__title">Заявка на услугу</h2>
+
+        <form class="cta__form form">
+          <label class="form__field">
+            <input type="text" name="Имя" class="form__input" required />
+            <span>Имя</span>
+          </label>
+          <label class="form__field">
+            <input type="tel" name="Телефон" class="form__input" required />
+            <span>Телефон</span>
+          </label>
+          <label class="form__field">
+            <textarea
+              type="text"
+              name="Комментарий"
+              class="form__input"
+            ></textarea>
+            <span>Комментарий</span>
+          </label>
+          <button class="form__btn btn">Получить подборку</button>
+          <p class="form__extra">
+            Отправляя заявку, вы соглашаетесь с
+            <a href="#">политикой обработки персональных данных</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
