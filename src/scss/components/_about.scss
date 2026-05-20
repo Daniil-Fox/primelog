@@ -1,11 +1,18 @@
 .about {
   margin: 5rem 0 15rem;
+  overflow: hidden;
   position: relative;
   height: 80vh;
   max-height: 95rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  @include mobile {
+    height: auto;
+    max-height: unset;
+  }
+
   &__container {
     width: 100%;
   }
@@ -20,7 +27,16 @@
     mask-size: cover;
     mask-repeat: no-repeat;
     mask-position: center;
-
+    @include mobile {
+      position: static;
+      mask-image: url("./../img/svg/about-mask-mob.svg");
+      margin-left: calc(-1 * var(--container-offset));
+      margin-right: calc(-1 * var(--container-offset));
+      margin-top: 4rem;
+      width: auto;
+      height: 37rem;
+      max-height: unset;
+    }
     img {
       display: block;
       width: 100%;
@@ -38,5 +54,8 @@
 
   &__title {
     margin-bottom: 5rem;
+    @include mobile {
+      margin-bottom: 3.5rem;
+    }
   }
 }

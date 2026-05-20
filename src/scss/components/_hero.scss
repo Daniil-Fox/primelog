@@ -10,11 +10,32 @@
   background-position: right bottom;
 
   position: relative;
+
+  @include mobile {
+    padding-top: 13rem;
+    padding-bottom: 3rem;
+    background-size: auto 48rem;
+    background-position: right center;
+    background-image: url("./../img/hero/sign-mob.svg");
+  }
   .container {
     width: 100%;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
+  }
+
+  &__title {
+    @include mobile {
+      margin-bottom: 46rem;
+    }
+  }
+  &__subtitle {
+    @include mobile {
+      &:not(:last-child) {
+        margin-bottom: 2rem;
+      }
+    }
   }
   &__img {
     position: absolute;
@@ -22,7 +43,11 @@
     right: 0;
     height: 76.5rem;
     transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
-
+    @include mobile {
+      height: 55rem;
+      top: 48%;
+      transform: translateY(-50%);
+    }
     img {
       display: block;
       height: 100%;
@@ -37,14 +62,23 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 2rem;
+    @include mobile {
+      gap: 6rem;
+    }
   }
 
   &__text {
     max-width: 45rem;
+    @include mobile {
+      // margin-bottom: 6rem;
+    }
   }
 
   &__btn {
     width: 100%;
     max-width: 35.6rem;
+    @include mobile {
+      max-width: 100%;
+    }
   }
 }

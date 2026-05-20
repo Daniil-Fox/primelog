@@ -24,6 +24,10 @@ h1,
   line-height: 95%;
   text-transform: uppercase;
   color: var(--pr-blue-1);
+
+  @include mobile {
+    font-size: 7rem;
+  }
 }
 
 h2,
@@ -36,6 +40,10 @@ h2,
   line-height: 110%;
   text-transform: uppercase;
   color: var(--black);
+
+  @include mobile {
+    font-size: 3.8rem;
+  }
 }
 
 h3,

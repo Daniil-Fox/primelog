@@ -62,10 +62,7 @@ __webpack_require__.r(__webpack_exports__);
     const marginBottom = parseFloat(style.marginBottom) || 0;
     return header.offsetHeight + marginTop + marginBottom;
   }
-  function setBodyPadding(pad) {
-    if ((0,_functions_mobile_check_js__WEBPACK_IMPORTED_MODULE_0__.mobileCheck)() === "Android" || (0,_functions_mobile_check_js__WEBPACK_IMPORTED_MODULE_0__.mobileCheck)() === "iOS") return;
-    document.body.style.paddingTop = pad ? getHeaderFullHeight() + "px" : "";
-  }
+  function setBodyPadding(pad) {}
   function onScroll() {
     const currentScroll = window.scrollY;
     if (currentScroll < 30) {

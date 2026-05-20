@@ -1,6 +1,9 @@
 .extra-service {
   &__title {
     margin-bottom: 5rem;
+    @include mobile {
+      margin-bottom: 3.5rem;
+    }
   }
   &__items {
     display: flex;
@@ -18,7 +21,25 @@
     min-height: 26.5rem;
     flex-grow: 1;
     background-color: var(--pr-blue-5);
+
+    @include mobile {
+      min-height: 13.4rem;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &-title {
+      @include mobile {
+        font-family: var(--font-family);
+        text-transform: initial;
+        font-weight: 350;
+        text-transform: lowercase;
+      }
+    }
+
     &-icon {
+      flex-shrink: 0;
       margin-left: auto;
       height: 8.8rem;
       max-width: 11rem;

@@ -1,9 +1,9 @@
 /* stylelint-disable */
 
 @mixin burger {
-  --burger-width: 3rem;
-  --burger-height: 2.4rem;
-  --burger-line-height: 0.4rem;
+  --burger-width: 30px;
+  --burger-height: 24px;
+  --burger-line-height: 4px;
 
   position: relative;
   border: none;

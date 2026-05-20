@@ -17,10 +17,7 @@ import { mobileCheck } from "../functions/mobile-check.js";
     return header.offsetHeight + marginTop + marginBottom;
   }
 
-  function setBodyPadding(pad) {
-    if (mobileCheck() === "Android" || mobileCheck() === "iOS") return;
-    document.body.style.paddingTop = pad ? getHeaderFullHeight() + "px" : "";
-  }
+  function setBodyPadding(pad) {}
 
   function onScroll() {
     const currentScroll = window.scrollY;

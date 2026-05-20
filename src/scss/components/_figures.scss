@@ -3,22 +3,33 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10rem;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 6rem;
+    }
   }
 
   &__title {
     margin-bottom: 8rem;
+    @include mobile {
+      margin-bottom: 7rem;
+    }
   }
 
   &__item {
     span {
       display: block;
-      margin-bottom: 3rem;
       font-family: var(--second-family);
       font-weight: 500;
       font-size: 18rem;
       line-height: 1;
       text-transform: uppercase;
       color: var(--pr-blue-1);
+
+      @include mobile {
+        font-size: 12rem;
+      }
     }
   }
 }

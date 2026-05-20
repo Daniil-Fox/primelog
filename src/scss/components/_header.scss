@@ -9,10 +9,38 @@
   transition:
     background-color 0.3s ease-in,
     transform 0.3s ease-in;
+  &__logo {
+    display: block;
+    height: 5.5rem;
+    @include mobile {
+      height: 4rem;
+    }
+    img {
+      display: block;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+  }
   &__container {
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  &__nav {
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__btn {
+    width: 100%;
+    max-width: 27.5rem;
+
+    @include mobile {
+      display: none;
+    }
   }
 }
 
