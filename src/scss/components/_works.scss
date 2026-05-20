@@ -1,0 +1,21 @@
+.works {
+  overflow: hidden;
+  &__title {
+    margin-bottom: 5rem;
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  &__item {
+    flex-basis: calc(33.333% - 8rem);
+    flex-grow: 1;
+  }
+
+  &__item-img {
+    margin-bottom: 2rem;
+  }
+}

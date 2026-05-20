@@ -1,0 +1,22 @@
+// ваш код
+.header {
+  padding: 3.2rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.burger {
+  display: none;
+  @include burger;
+  @include mobile {
+    display: block;
+  }
+}

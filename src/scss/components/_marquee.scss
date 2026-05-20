@@ -1,0 +1,37 @@
+.marquee {
+  display: flex;
+  gap: 11rem;
+  cursor: pointer;
+
+  @include hover {
+    .marquee__items {
+      animation-play-state: paused;
+    }
+  }
+  &__items {
+    display: flex;
+    gap: 11rem;
+    flex-shrink: 0;
+    animation: marquee 80s linear infinite;
+  }
+
+  &__item {
+    display: block;
+    height: 10rem;
+    flex-shrink: 0;
+    img {
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}

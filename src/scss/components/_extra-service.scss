@@ -1,0 +1,27 @@
+.extra-service {
+  &__title {
+    margin-bottom: 5rem;
+  }
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+  }
+
+  &__card {
+    padding: 3rem;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    min-height: 26.5rem;
+    flex-grow: 1;
+    background-color: var(--pr-blue-5);
+    &-icon {
+      margin-left: auto;
+      height: 8.8rem;
+      max-width: 11rem;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+.figures {
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10rem;
+  }
+
+  &__title {
+    margin-bottom: 8rem;
+  }
+
+  &__item {
+    span {
+      display: block;
+      margin-bottom: 3rem;
+      font-family: var(--second-family);
+      font-weight: 500;
+      font-size: 18rem;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--pr-blue-1);
+    }
+  }
+}

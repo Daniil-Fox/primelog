@@ -1,0 +1,21 @@
+:root {
+  --font-family: "Avenir", sans-serif;
+  --second-family: "Handil Pro", sans-serif;
+  --third-family: "Geologica", sans-serif;
+  --content-width: 172rem;
+  --container-offset: 3rem;
+  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+
+  --black: #000;
+  --white: #fff;
+  --pr-blue-1: #118df0;
+  --pr-blue-2: #51acf4;
+  --pr-blue-3: #88c6f7;
+  --pr-blue-4: #bcdffa;
+  --pr-blue-5: #e7f4fd;
+  --30black: #fff;
+  --grey1: #ededed;
+  --grey2: #d9d9d9;
+  --grey3: #b3b3b3;
+  --grey4: #8c8c8c;
+}

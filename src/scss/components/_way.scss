@@ -1,0 +1,116 @@
+.way {
+  &:not(:first-child) {
+    padding-bottom: 25rem;
+  }
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14rem;
+  }
+
+  &__btn {
+    max-width: 35.6rem;
+    width: 100%;
+  }
+
+  &__container {
+  }
+
+  &__figures {
+    display: flex;
+    justify-content: space-between;
+    gap: 8rem;
+  }
+
+  &__fig {
+    position: relative;
+    padding-right: 14.5rem;
+    span {
+      display: block;
+      font-family: var(--second-family);
+      font-weight: 500;
+      font-size: 34.5rem;
+      line-height: 110%;
+      text-transform: uppercase;
+      color: var(--pr-blue-1);
+    }
+
+    &-img {
+      position: absolute;
+      top: 5rem;
+      left: 12rem;
+      height: 28.6rem;
+      width: 28rem;
+      img {
+        display: block;
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+  }
+
+  &__line {
+    max-width: 136rem;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+  }
+
+  &__line-item {
+    position: relative;
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+
+    border-radius: 100%;
+    background-color: var(--pr-blue-3);
+    transition: background-color 0.3s ease-in;
+    @include hover {
+      background-color: var(--pr-blue-1);
+    }
+    &:not(:last-child) {
+      &::after {
+        content: "";
+        position: absolute;
+        left: 3rem;
+        width: 40rem;
+        height: 0.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background-image: linear-gradient(
+          to right,
+          var(--pr-blue-3) 50%,
+          transparent 51%
+        );
+        background-size: 3rem;
+      }
+    }
+  }
+
+  &__line-capture {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    padding-top: 3.5rem;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  &__line-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8rem);
+    transform: translateX(-50%);
+    width: 40rem;
+    padding: 4rem;
+    background-color: var(--white);
+    border: 0.4rem solid rgba(17, 141, 240, 0.6);
+    pointer-events: none;
+  }
+}

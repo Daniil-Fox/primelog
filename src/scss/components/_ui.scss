@@ -1,0 +1,57 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 3rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 130%;
+  color: var(--white);
+  background-color: var(--pr-blue-1);
+  transition:
+    background-color 0.3s ease-in,
+    color 0.3s ease-in;
+
+  &_small {
+    padding: 0.55rem 3rem;
+  }
+
+  @include hover {
+    background-color: var(--pr-blue-2);
+    color: var(--white);
+  }
+
+  &:focus-visible {
+    background-color: var(--pr-blue-2);
+    color: var(--white);
+  }
+
+  &_dark {
+    color: var(--black);
+    background-color: var(--grey1);
+
+    @include hover {
+      background-color: var(--black);
+      color: var(--white);
+    }
+    &:focus-visible {
+      background-color: var(--black);
+      color: var(--white);
+    }
+  }
+
+  &:active {
+    background-color: var(--pr-blue-1);
+  }
+  &:disabled {
+    background-color: var(--grey2);
+    color: var(--grey3);
+    cursor: not-allowed;
+  }
+}
+
+.bg-accent {
+  background-color: var(--pr-blue-5);
+}
