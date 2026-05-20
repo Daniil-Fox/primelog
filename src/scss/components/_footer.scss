@@ -1,23 +1,55 @@
 .footer {
   padding: 8rem 0;
+  @include mobile {
+    padding-top: 0;
+  }
   &__container {
     display: flex;
     justify-content: space-between;
     gap: 21rem;
+
+    @include mobile {
+      flex-wrap: wrap;
+      gap: 5rem;
+    }
   }
   &__col {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 3rem;
+
+    @include mobile {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
   }
   &__col_nav {
+    @include mobile {
+      order: -1;
+    }
     ul {
       margin: 0;
       padding: 0;
       list-style: none;
+      @include mobile {
+        font-weight: 500;
+      }
       li:not(:last-child) {
         margin-bottom: 3rem;
+      }
+    }
+  }
+
+  &__item {
+    @include mobile {
+      width: 100%;
+    }
+    &_short {
+      @include mobile {
+        width: 100%;
+        max-width: 40%;
       }
     }
   }

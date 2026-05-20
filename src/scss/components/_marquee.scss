@@ -2,7 +2,9 @@
   display: flex;
   gap: 11rem;
   cursor: pointer;
-
+  @include mobile {
+    gap: 8rem;
+  }
   @include hover {
     .marquee__items {
       animation-play-state: paused;
@@ -13,14 +15,22 @@
     gap: 11rem;
     flex-shrink: 0;
     animation: marquee 80s linear infinite;
+    @include mobile {
+      gap: 8rem;
+    }
   }
 
   &__item {
     display: block;
     height: 10rem;
     flex-shrink: 0;
+    @include mobile {
+      height: 8rem;
+    }
     img {
+      display: block;
       height: 100%;
+      width: auto;
       object-fit: contain;
     }
   }

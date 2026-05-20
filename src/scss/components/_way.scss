@@ -1,6 +1,9 @@
 .way {
   &:not(:first-child) {
     padding-bottom: 25rem;
+    @include mobile {
+      padding-bottom: 7rem;
+    }
   }
   &__header {
     display: flex;
@@ -22,6 +25,7 @@
     @include mobile {
       display: flex;
       flex-direction: row-reverse;
+      padding-right: 3rem;
     }
   }
 
@@ -89,6 +93,8 @@
     @include mobile {
       flex-direction: column;
       max-width: unset;
+      margin-top: 5rem;
+      margin-bottom: 5rem;
     }
   }
 

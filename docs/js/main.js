@@ -151,7 +151,17 @@ new swiper__WEBPACK_IMPORTED_MODULE_0__.Swiper(".benefits__slider", {
 });
 new swiper__WEBPACK_IMPORTED_MODULE_0__.Swiper(".works__items", {
   slidesPerView: 3,
-  spaceBetween: 40
+  spaceBetween: 40,
+  breakpoints: {
+    320: {
+      slidesPerView: 1.1,
+      spaceBetween: 20
+    },
+    577: {
+      slidesPerView: 3,
+      spaceBetween: 40
+    }
+  }
 });
 
 /***/ },
