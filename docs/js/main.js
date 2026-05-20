@@ -11,8 +11,103 @@
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_sliders_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./components/sliders.js */ "./src/js/components/sliders.js");
 /* harmony import */ var _components_outNum_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/outNum.js */ "./src/js/components/outNum.js");
+/* harmony import */ var _components_header_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/header.js */ "./src/js/components/header.js");
 
 
+
+
+/***/ },
+
+/***/ "./src/js/_vars.js"
+/*!*************************!*\
+  !*** ./src/js/_vars.js ***!
+  \*************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  windowEl: window,
+  documentEl: document,
+  htmlEl: document.documentElement,
+  bodyEl: document.body
+});
+
+/***/ },
+
+/***/ "./src/js/components/header.js"
+/*!*************************************!*\
+  !*** ./src/js/components/header.js ***!
+  \*************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _functions_mobile_check_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../functions/mobile-check.js */ "./src/js/functions/mobile-check.js");
+
+
+// Логика для скрытия/показа header при скролле
+(function () {
+  const header = document.querySelector(".header");
+  if (!header) return;
+  let lastScroll = window.scrollY;
+  let ticking = false;
+  let headerHeight = 0;
+  let isFixed = false;
+  let hideTimeout = null;
+  function getHeaderFullHeight() {
+    const style = window.getComputedStyle(header);
+    const marginTop = parseFloat(style.marginTop) || 0;
+    const marginBottom = parseFloat(style.marginBottom) || 0;
+    return header.offsetHeight + marginTop + marginBottom;
+  }
+  function setBodyPadding(pad) {
+    if ((0,_functions_mobile_check_js__WEBPACK_IMPORTED_MODULE_0__.mobileCheck)() === "Android" || (0,_functions_mobile_check_js__WEBPACK_IMPORTED_MODULE_0__.mobileCheck)() === "iOS") return;
+    document.body.style.paddingTop = pad ? getHeaderFullHeight() + "px" : "";
+  }
+  function onScroll() {
+    const currentScroll = window.scrollY;
+    if (currentScroll < 30) {
+      header.classList.remove("header--fixed", "header--hidden");
+      setBodyPadding(false);
+      isFixed = false;
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+    } else if (currentScroll > lastScroll && currentScroll > 50) {
+      // Скролл вниз — скрываем
+      header.classList.add("header--hidden");
+      if (hideTimeout) clearTimeout(hideTimeout);
+      hideTimeout = setTimeout(() => {
+        header.classList.remove("header--fixed");
+        setBodyPadding(false);
+        isFixed = false;
+      }, 300);
+    } else if (currentScroll < lastScroll) {
+      // Скролл вверх — показываем
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+      header.classList.remove("header--hidden");
+      if (!isFixed) {
+        header.classList.add("header--fixed");
+        setBodyPadding(true);
+        isFixed = true;
+      }
+    }
+    lastScroll = currentScroll;
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  });
+})();
 
 /***/ },
 
@@ -61,6 +156,33 @@ new swiper__WEBPACK_IMPORTED_MODULE_0__.Swiper(".works__items", {
   slidesPerView: 3,
   spaceBetween: 40
 });
+
+/***/ },
+
+/***/ "./src/js/functions/mobile-check.js"
+/*!******************************************!*\
+  !*** ./src/js/functions/mobile-check.js ***!
+  \******************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   mobileCheck: () => (/* binding */ mobileCheck)
+/* harmony export */ });
+/* harmony import */ var _vars_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_vars.js */ "./src/js/_vars.js");
+
+const mobileCheck = () => {
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+  if (/android/i.test(userAgent)) {
+    _vars_js__WEBPACK_IMPORTED_MODULE_0__["default"].htmlEl.classList.add('page--android');
+    return "Android";
+  }
+  if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+    _vars_js__WEBPACK_IMPORTED_MODULE_0__["default"].htmlEl.classList.add('page--ios');
+    return "iOS";
+  }
+  return "unknown";
+};
 
 /***/ },
 

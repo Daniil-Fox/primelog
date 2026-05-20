@@ -360,6 +360,10 @@ a:active {
   left: 0;
   width: 100%;
   z-index: 100;
+  -webkit-transition: background-color 0.3s ease-in, -webkit-transform 0.3s ease-in;
+  transition: background-color 0.3s ease-in, -webkit-transform 0.3s ease-in;
+  transition: background-color 0.3s ease-in, transform 0.3s ease-in;
+  transition: background-color 0.3s ease-in, transform 0.3s ease-in, -webkit-transform 0.3s ease-in;
 }
 .header__container {
   display: -webkit-box;
@@ -453,6 +457,24 @@ a:active {
   .burger {
     display: block;
   }
+}
+
+.header--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--white);
+  -webkit-box-shadow: 0 4px 60px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 60px rgba(0, 0, 0, 0.05);
+}
+
+.header--hidden {
+  -webkit-transform: translateY(-200%);
+  -ms-transform: translateY(-200%);
+  transform: translateY(-200%);
 }
 
 .hero {
@@ -1329,6 +1351,56 @@ a:active {
   -webkit-transform: translate(-50%, -50%);
   -ms-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
+}
+
+.footer {
+  padding: 8rem 0;
+}
+.footer__container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 21rem;
+}
+.footer__col {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.footer__col_nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__col_nav ul li:not(:last-child) {
+  margin-bottom: 3rem;
+}
+.footer p {
+  font-weight: 500;
+}
+.footer .thin {
+  font-weight: 350;
+}
+.footer address {
+  font-style: normal;
+}
+.footer small {
+  display: block;
+  font-weight: 350;
+  font-size: 2.2rem;
+  line-height: 130%;
+  color: var(--grey4);
 }
 
 .mob {
