@@ -19,13 +19,21 @@
   }
 
   &__item-btn {
+    flex-shrink: 0;
     transition: transform 0.3s ease-in;
     transform: rotateX(180deg);
+
     svg {
       fill: none;
       stroke: var(--black);
       stroke-width: 3px;
       stroke-linecap: round;
+    }
+  }
+
+  &__item.is-open {
+    .faq__item-btn {
+      transform: rotateX(0deg);
     }
   }
 

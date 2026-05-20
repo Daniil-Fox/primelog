@@ -42,7 +42,7 @@
     bottom: 0;
     right: 0;
     height: 76.5rem;
-    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: transform, opacity;
     @include mobile {
       height: 55rem;
       top: 48%;

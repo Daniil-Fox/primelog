@@ -1,19 +1,45 @@
-const time = 10000;
+const time = 2500;
 const step = 1;
 
-function outNum(num, elem) {
-  let e = elem;
-  let n = Math.round(num / 1.2);
-  let t = Math.round(time / (num / step));
-  let interval = setInterval(() => {
-    n = n + step;
-    if (n == num) {
+export function outNum(num, elem) {
+  const target = Number(num);
+  if (!Number.isFinite(target) || !elem) return;
+
+  let n = Math.round(target / 1.2);
+  const t = Math.max(16, Math.round(time / (target / step)));
+
+  const interval = setInterval(() => {
+    n += step;
+    if (n >= target) {
+      n = target;
       clearInterval(interval);
     }
-    e.innerHTML = n;
+    elem.textContent = n;
   }, t);
 }
-document.querySelectorAll("[data-fig]").forEach((elem) => {
-  const num = elem.dataset.fig;
-  outNum(num, elem.querySelector("span"));
-});
+
+function initFiguresCounter() {
+  const section = document.querySelector('.figures');
+  if (!section) return;
+
+  const items = section.querySelectorAll('[data-fig]');
+  let played = false;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || played) return;
+        played = true;
+        items.forEach((elem) => {
+          outNum(elem.dataset.fig, elem.querySelector('span'));
+        });
+        observer.disconnect();
+      });
+    },
+    { threshold: 0.25 },
+  );
+
+  observer.observe(section);
+}
+
+initFiguresCounter();

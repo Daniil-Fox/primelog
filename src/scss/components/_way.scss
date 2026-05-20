@@ -103,12 +103,21 @@
     cursor: pointer;
     width: 2rem;
     height: 2rem;
+    z-index: 1;
 
     border-radius: 100%;
     background-color: var(--pr-blue-3);
     transition: background-color 0.3s ease-in;
+
     @include hover {
+      z-index: 2;
       background-color: var(--pr-blue-1);
+
+      .way__line-hint {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
     }
 
     @include mobile {
@@ -186,17 +195,23 @@
     position: absolute;
     left: 50%;
     bottom: calc(100% + 8rem);
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(1.2rem);
     width: 40rem;
     padding: 4rem;
     background-color: var(--white);
     border: 0.4rem solid rgba(17, 141, 240, 0.6);
     pointer-events: none;
-
+    visibility: hidden;
     opacity: 0;
+    z-index: 3;
 
     transition:
-      opacity 0.3s ease-in,
-      trnasform 0.3s ease-in;
+      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.4s;
+
+    @include mobile {
+      display: none;
+    }
   }
 }
