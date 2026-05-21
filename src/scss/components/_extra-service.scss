@@ -9,8 +9,12 @@
     display: flex;
     flex-wrap: wrap;
     gap: 3rem;
+
     @include mobile {
+      overflow: hidden;
       margin-bottom: 4rem;
+      transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: max-height;
     }
   }
 

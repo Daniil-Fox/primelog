@@ -295,7 +295,7 @@
   <div class="container">
     <h2 class="extra-service__title">Дополнительные услуги</h2>
 
-    <div class="extra-service__items">
+    <div class="extra-service__items" id="extra-service-items">
       <article class="extra-service__card">
         <h3 class="extra-service__card-title">
           МУЛЬТИМОДАЛЬНЫЕ<br />ПЕРЕВОЗКИ
@@ -376,7 +376,12 @@
         </div>
       </article>
     </div>
-    <button class="btn btn_dark extra-service__btn mob">
+    <button
+      type="button"
+      class="btn btn_dark extra-service__btn mob"
+      aria-expanded="false"
+      aria-controls="extra-service-items"
+    >
       все прочие услуги
     </button>
   </div>

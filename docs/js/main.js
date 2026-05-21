@@ -9684,8 +9684,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_sliders_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/sliders.js */ "./src/js/components/sliders.js");
 /* harmony import */ var _components_outNum_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/outNum.js */ "./src/js/components/outNum.js");
 /* harmony import */ var _components_faq_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/faq.js */ "./src/js/components/faq.js");
-/* harmony import */ var _components_header_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/header.js */ "./src/js/components/header.js");
-/* harmony import */ var _functions_burger_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./functions/burger.js */ "./src/js/functions/burger.js");
+/* harmony import */ var _components_extra_service_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/extra-service.js */ "./src/js/components/extra-service.js");
+/* harmony import */ var _components_header_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/header.js */ "./src/js/components/header.js");
+/* harmony import */ var _functions_burger_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./functions/burger.js */ "./src/js/functions/burger.js");
+
 
 
 
@@ -9791,6 +9793,102 @@ function initSectionReveals() {
 }
 initHeroAnimation();
 initSectionReveals();
+
+/***/ },
+
+/***/ "./src/js/components/extra-service.js"
+/*!********************************************!*\
+  !*** ./src/js/components/extra-service.js ***!
+  \********************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+const MOBILE_MAX = 576;
+const VISIBLE_COUNT = 6;
+const LABEL_MORE = 'все прочие услуги';
+const LABEL_LESS = 'скрыть';
+function isMobileViewport() {
+  return window.matchMedia(`(max-width: ${MOBILE_MAX}px)`).matches;
+}
+function getCollapsedHeight(items, cards) {
+  const lastVisible = cards[VISIBLE_COUNT - 1];
+  if (!lastVisible) return items.scrollHeight;
+  return lastVisible.offsetTop + lastVisible.offsetHeight;
+}
+function initExtraService() {
+  const section = document.querySelector('.extra-service');
+  if (!section) return;
+  const items = section.querySelector('.extra-service__items');
+  const btn = section.querySelector('.extra-service__btn');
+  const cards = [...section.querySelectorAll('.extra-service__card')];
+  if (!items || !btn || cards.length <= VISIBLE_COUNT) return;
+  let expanded = false;
+  const setCollapsed = () => {
+    expanded = false;
+    items.classList.remove('is-expanded');
+    items.classList.add('is-collapsed');
+    items.style.maxHeight = `${getCollapsedHeight(items, cards)}px`;
+    btn.textContent = LABEL_MORE;
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  const setExpanded = () => {
+    expanded = true;
+    items.classList.remove('is-collapsed');
+    items.classList.add('is-expanded');
+    items.style.maxHeight = `${items.scrollHeight}px`;
+    btn.textContent = LABEL_LESS;
+    btn.setAttribute('aria-expanded', 'true');
+  };
+  const resetDesktop = () => {
+    expanded = false;
+    items.classList.remove('is-collapsed', 'is-expanded');
+    items.style.maxHeight = '';
+    btn.textContent = LABEL_MORE;
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  const applyMode = () => {
+    if (!isMobileViewport()) {
+      resetDesktop();
+      return;
+    }
+    if (expanded) {
+      setExpanded();
+    } else {
+      setCollapsed();
+    }
+  };
+  btn.addEventListener('click', () => {
+    if (!isMobileViewport()) return;
+    if (expanded) {
+      const collapsed = getCollapsedHeight(items, cards);
+      items.style.maxHeight = `${items.scrollHeight}px`;
+      items.offsetHeight;
+      requestAnimationFrame(() => {
+        items.classList.add('is-collapsed');
+        items.classList.remove('is-expanded');
+        items.style.maxHeight = `${collapsed}px`;
+      });
+      expanded = false;
+      btn.textContent = LABEL_MORE;
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      setExpanded();
+    }
+  });
+  items.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'max-height') return;
+    if (items.classList.contains('is-expanded')) {
+      items.style.maxHeight = 'none';
+    }
+  });
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applyMode, 150);
+  });
+  applyMode();
+}
+initExtraService();
 
 /***/ },
 

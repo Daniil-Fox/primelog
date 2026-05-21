@@ -742,7 +742,11 @@ a:active {
 }
 @media (max-width: 576px) {
   .extra-service__items {
+    overflow: hidden;
     margin-bottom: 4rem;
+    -webkit-transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: max-height;
   }
 }
 @media (max-width: 576px) {
