@@ -124,7 +124,7 @@
 
     @include mobile {
       padding: 4rem;
-      background-image: none;
+      background-image: none !important;
       background-size: unset;
     }
   }
