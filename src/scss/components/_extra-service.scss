@@ -9,6 +9,16 @@
     display: flex;
     flex-wrap: wrap;
     gap: 3rem;
+    @include mobile {
+      margin-bottom: 4rem;
+    }
+  }
+
+  &__btn {
+    @include mobile {
+      max-width: 100%;
+      width: 100%;
+    }
   }
 
   &__card {
