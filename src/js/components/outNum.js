@@ -5,7 +5,7 @@ export function outNum(num, elem) {
   const target = Number(num);
   if (!Number.isFinite(target) || !elem) return;
 
-  let n = Math.round(target / 1.2);
+  let n = Math.max(0, Math.round(target - 30));
   const t = Math.max(16, Math.round(time / (target / step)));
 
   const interval = setInterval(() => {
@@ -19,10 +19,10 @@ export function outNum(num, elem) {
 }
 
 function initFiguresCounter() {
-  const section = document.querySelector('.figures');
+  const section = document.querySelector(".figures");
   if (!section) return;
 
-  const items = section.querySelectorAll('[data-fig]');
+  const items = section.querySelectorAll("[data-fig]");
   let played = false;
 
   const observer = new IntersectionObserver(
@@ -31,7 +31,7 @@ function initFiguresCounter() {
         if (!entry.isIntersecting || played) return;
         played = true;
         items.forEach((elem) => {
-          outNum(elem.dataset.fig, elem.querySelector('span'));
+          outNum(elem.dataset.fig, elem.querySelector("span"));
         });
         observer.disconnect();
       });

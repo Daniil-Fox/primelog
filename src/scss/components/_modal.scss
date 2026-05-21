@@ -1,0 +1,136 @@
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 990;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: var(--container-offset);
+  display: flex;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in;
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  &__subtitle {
+    font-family: var(--font-family);
+    color: rgba(17, 141, 240, 0.7);
+    font-weight: 500;
+
+    &:not(:last-child) {
+      margin-bottom: 3rem;
+    }
+  }
+  &__title {
+    &:not(:last-child) {
+      margin-bottom: 3rem;
+    }
+  }
+  &__header {
+    margin-bottom: 4rem;
+    max-width: 82rem;
+  }
+  &__desc:not(:last-child) {
+    margin-bottom: 5rem;
+  }
+  &__items {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    counter-reset: items;
+  }
+  &__item {
+    counter-increment: items;
+    flex-basis: calc(25% - 3rem);
+    flex-grow: 1;
+    padding: 5rem;
+    background-color: var(--pr-blue-5);
+    min-height: 32.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &::before {
+      content: counter(items);
+      font-weight: 400;
+      font-size: 2.2rem;
+      line-height: 130%;
+      color: var(--pr-blue-1);
+      flex-shrink: 0;
+    }
+
+    @include mobile {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1rem;
+      min-height: unset;
+      padding: 2rem;
+    }
+  }
+  &__close {
+    position: absolute;
+    top: 4.2rem;
+    right: 4.2rem;
+    z-index: 10;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+    color: var(--black);
+    transition: color 0.3s ease-in;
+    @include mobile {
+      width: 3.2rem;
+      height: 3.2rem;
+      padding: 0.8rem;
+      top: 2rem;
+      right: 2rem;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      stroke-width: 0.4rem;
+      stroke-linecap: round;
+    }
+
+    @include hover {
+      color: var(--pr-blue-1);
+    }
+    &:focus-visible {
+      outline: none;
+      color: var(--pr-blue-1);
+    }
+    &:active {
+      color: var(--pr-blue-1);
+    }
+  }
+  &__body {
+    position: relative;
+    margin: auto;
+    width: 100%;
+    max-width: var(--content-width);
+    background-color: var(--white);
+    padding: 8rem;
+
+    background-image: url("./../img/modals/01.webp");
+    background-size: auto 46rem;
+    background-repeat: no-repeat;
+    background-position: top right;
+
+    @include mobile {
+      padding: 4rem;
+      background-image: none;
+      background-size: unset;
+    }
+  }
+
+  &__btn {
+    width: 100%;
+    max-width: 37rem;
+  }
+}

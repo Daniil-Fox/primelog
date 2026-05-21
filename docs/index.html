@@ -53,7 +53,44 @@
 
   <body class="page__body">
     <div class="site-container">
-      <header class="header">
+      <div class="modal modal_service" data-modal="service">
+  <div class="modal__body modal__content">
+    <button class="btn-reset modal__close">
+      <svg width="26" height="26">
+        <use xlink:href="img/sprite.svg#cross"></use>
+      </svg>
+    </button>
+    <div class="modal__header">
+      <div class="modal__title h2">Автомобильные сборные (фуры)</div>
+      <p class="modal__subtitle">Москва - Владивосток (Хабаровск)</p>
+      <p class="modal__desc">
+        Собственный автопарк&nbsp;— наш&nbsp;главный логистический ресурс.
+        Мы&nbsp;используем разные типы транспорта: тентованные фуры,
+        рефрижераторы, газели, манипуляторы и&nbsp;спецтехнику.
+        Это&nbsp;позволяет нам&nbsp;быть максимально гибкими по&nbsp;срокам,
+        маршрутам и&nbsp;типу грузов
+      </p>
+    </div>
+
+    <div class="modal__items">
+      <div class="modal__item">
+        <p>Подача автомобиля точно в&nbsp;оговорённое время</p>
+      </div>
+      <div class="modal__item">
+        <p>
+          Отдельный транспорт&nbsp;или&nbsp;догруз&nbsp;в&nbsp;попутную машину
+        </p>
+      </div>
+      <div class="modal__item">
+        <p>Водитель-экспедитор с&nbsp;полным комплектом документов</p>
+      </div>
+      <div class="modal__item">
+        <p>Быстрые маршрутыпо&nbsp;городам и&nbsp;регионам России</p>
+      </div>
+    </div>
+  </div>
+</div>
+ <header class="header">
   <div class="container">
     <div class="header__container">
       <a href="#" class="header__logo">
@@ -63,13 +100,13 @@
       <nav class="header__nav nav">
         <ul>
           <li>
-            <a href="#">услуги</a>
+            <a href="#service">услуги</a>
           </li>
           <li>
-            <a href="#">о&nbsp;нас</a>
+            <a href="#about">о&nbsp;нас</a>
           </li>
           <li>
-            <a href="#">контакты</a>
+            <a href="#contacts">контакты</a>
           </li>
         </ul>
       </nav>
@@ -147,7 +184,7 @@
     <h2 class="service__title">основные услуги</h2>
 
     <div class="service__items">
-      <article class="service__card service-card">
+      <article class="service__card service-card" data-service="avto">
         <div class="service-card__img">
           <picture>
             <source
@@ -174,7 +211,7 @@
         </div>
       </article>
 
-      <article class="service__card service-card">
+      <article class="service__card service-card" data-service="containers">
         <div class="service-card__img">
           <picture>
             <source
@@ -203,7 +240,7 @@
         </div>
       </article>
 
-      <article class="service__card service-card">
+      <article class="service__card service-card" data-service="sea">
         <div class="service-card__img">
           <picture>
             <source
@@ -226,7 +263,7 @@
         </div>
       </article>
 
-      <article class="service__card service-card">
+      <article class="service__card service-card" data-service="rail">
         <div class="service-card__img">
           <picture>
             <source

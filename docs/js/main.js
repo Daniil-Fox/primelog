@@ -9905,6 +9905,80 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./src/js/components/modal.js"
+/*!************************************!*\
+  !*** ./src/js/components/modal.js ***!
+  \************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ModalManager: () => (/* binding */ ModalManager)
+/* harmony export */ });
+/* harmony import */ var _service_modal_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./service-modal.js */ "./src/js/components/service-modal.js");
+
+class ModalManager {
+  constructor() {
+    this.activeModal = null;
+    this.serviceModalElement = document.querySelector('[data-modal="service"]');
+    this.serviceModal = new _service_modal_js__WEBPACK_IMPORTED_MODULE_0__.ServiceModal(this.serviceModalElement);
+    this._bindEvents();
+  }
+  open(name) {
+    const modal = document.querySelector(`[data-modal="${name}"]`);
+    if (!modal) return;
+    this.close();
+    this.activeModal = modal;
+    modal.classList.add("active");
+    document.body.classList.add("modal-open");
+  }
+  close() {
+    if (!this.activeModal) return;
+    this.activeModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+    this.activeModal = null;
+  }
+  openService(serviceKey) {
+    const data = window.SERVICES?.[serviceKey];
+    if (!data) return;
+    this.serviceModal.render(data);
+    this.open("service");
+  }
+  _bindEvents() {
+    document.addEventListener("click", e => {
+      const serviceBtn = e.target.closest("[data-service]");
+      if (serviceBtn) {
+        e.preventDefault();
+        console.log("data");
+        this.openService(serviceBtn.dataset.service);
+        return;
+      }
+      const modalBtn = e.target.closest("[data-modal-open]");
+      if (modalBtn) {
+        e.preventDefault();
+        this.open(modalBtn.dataset.modalOpen);
+        return;
+      }
+      const closeBtn = e.target.closest("[data-modal-close]");
+      if (closeBtn) {
+        this.close();
+        return;
+      }
+      const modal = e.target.closest(".modal");
+      if (modal && e.target === modal) {
+        this.close();
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        this.close();
+      }
+    });
+  }
+}
+
+/***/ },
+
 /***/ "./src/js/components/outNum.js"
 /*!*************************************!*\
   !*** ./src/js/components/outNum.js ***!
@@ -9920,7 +9994,7 @@ const step = 1;
 function outNum(num, elem) {
   const target = Number(num);
   if (!Number.isFinite(target) || !elem) return;
-  let n = Math.round(target / 1.2);
+  let n = Math.max(0, Math.round(target - 30));
   const t = Math.max(16, Math.round(time / (target / step)));
   const interval = setInterval(() => {
     n += step;
@@ -9932,16 +10006,16 @@ function outNum(num, elem) {
   }, t);
 }
 function initFiguresCounter() {
-  const section = document.querySelector('.figures');
+  const section = document.querySelector(".figures");
   if (!section) return;
-  const items = section.querySelectorAll('[data-fig]');
+  const items = section.querySelectorAll("[data-fig]");
   let played = false;
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting || played) return;
       played = true;
       items.forEach(elem => {
-        outNum(elem.dataset.fig, elem.querySelector('span'));
+        outNum(elem.dataset.fig, elem.querySelector("span"));
       });
       observer.disconnect();
     });
@@ -9951,6 +10025,75 @@ function initFiguresCounter() {
   observer.observe(section);
 }
 initFiguresCounter();
+
+/***/ },
+
+/***/ "./src/js/components/service-modal.js"
+/*!********************************************!*\
+  !*** ./src/js/components/service-modal.js ***!
+  \********************************************/
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ServiceModal: () => (/* binding */ ServiceModal)
+/* harmony export */ });
+class ServiceModal {
+  constructor(modalElement) {
+    this.modal = modalElement;
+    this.body = this.modal.querySelector(".modal__body");
+  }
+  render(serviceData) {
+    if (!serviceData) return;
+    this.body.innerHTML = this._template(serviceData);
+
+    // background image
+    if (serviceData.background) {
+      this.body.style.backgroundImage = `url(${serviceData.background})`;
+    }
+  }
+  clear() {
+    this.body.innerHTML = "";
+    this.body.style.backgroundImage = "";
+  }
+  _template(data) {
+    return `
+      <button class="btn-reset modal__close" data-modal-close>
+        <svg width="26" height="26">
+          <use xlink:href="img/sprite.svg#cross"></use>
+        </svg>
+      </button>
+
+      <div class="modal__header">
+        <div class="modal__title h2">
+          ${data.title}
+        </div>
+
+        ${data.subtitle ? `
+          <p class="modal__subtitle">
+            ${data.subtitle}
+          </p>
+        ` : ""}
+
+        ${data.description ? `
+          <p class="modal__desc">
+            ${data.description}
+          </p>
+        ` : ""}
+      </div>
+
+      ${data.items?.length ? `
+        <div class="modal__items">
+          ${data.items.map(item => `
+                <div class="modal__item">
+                  <p>${item}</p>
+                </div>
+              `).join("")}
+        </div>
+      ` : ""}
+    `;
+  }
+}
 
 /***/ },
 
@@ -14731,7 +14874,32 @@ var __webpack_exports__ = {};
   \************************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./_components.js */ "./src/js/_components.js");
+/* harmony import */ var _components_modal_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/modal.js */ "./src/js/components/modal.js");
 
+
+// const serviceData = {
+//   title: "Автомобильные сборные (фуры)",
+
+//   subtitle: "Москва - Владивосток (Хабаровск)",
+
+//   description: `
+//     Собственный автопарк — наш главный логистический ресурс.
+//     Мы используем разные типы транспорта: тентованные фуры,
+//     рефрижераторы, газели, манипуляторы и спецтехнику.
+//   `,
+
+//   background: "./img/services/service-bg.webp",
+
+//   items: [
+//     "Подача автомобиля точно в оговорённое время",
+
+//     "Отдельный транспорт или догруз в попутную машину",
+
+//     "Водитель-экспедитор с полным комплектом документов",
+
+//     "Быстрые маршруты по городам и регионам России",
+//   ],
+// };
 })();
 
 /******/ })()

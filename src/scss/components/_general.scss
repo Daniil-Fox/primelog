@@ -1,0 +1,16 @@
+.general {
+  padding: 15rem 0;
+}
+
+.content {
+  *:not(:last-child) {
+    margin-bottom: 0.5em;
+  }
+  h2,
+  h3,
+  h4 {
+    &:not(:last-child) {
+      margin-bottom: 1em;
+    }
+  }
+}
