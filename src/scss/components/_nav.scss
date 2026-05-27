@@ -7,7 +7,9 @@
     list-style: none;
     padding: 0;
     margin: 0;
-
+    li a {
+      font-weight: 500;
+    }
     @include mobile {
       flex-direction: column;
       gap: 5rem;

@@ -39,7 +39,7 @@
   &__btn {
     width: 100%;
     max-width: 27.5rem;
-
+    padding: 0.6rem 3rem;
     @include mobile {
       display: none;
     }

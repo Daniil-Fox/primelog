@@ -53,9 +53,14 @@
 
   <body class="page__body">
     <div class="site-container">
-      <div class="modal modal_service" data-modal="service">
+      <div class="modal modal_service active" data-modal="service">
   <div class="modal__body modal__content">
-    <button class="btn-reset modal__close">
+    <button
+      type="button"
+      class="btn-reset modal__close"
+      data-modal-close
+      aria-label="Закрыть"
+    >
       <svg width="26" height="26">
         <use xlink:href="img/sprite.svg#cross"></use>
       </svg>
@@ -87,6 +92,33 @@
       <div class="modal__item">
         <p>Быстрые маршрутыпо&nbsp;городам и&nbsp;регионам России</p>
       </div>
+    </div>
+  </div>
+</div>
+
+      <div class="modal modal_success" data-modal="success">
+  <div class="modal__body modal__body_compact">
+    <button
+      type="button"
+      class="btn-reset modal__close"
+      data-modal-close
+      aria-label="Закрыть"
+    >
+      <svg width="26" height="26" aria-hidden="true">
+        <use xlink:href="img/sprite.svg#cross"></use>
+      </svg>
+    </button>
+
+    <div class="modal__success">
+      <div class="modal__success-icon" aria-hidden="true"></div>
+      <h2 class="modal__success-title">Спасибо за заявку</h2>
+      <p class="modal__success-text">
+        Мы&nbsp;получили вашу заявку и&nbsp;свяжемся с&nbsp;вами в&nbsp;ближайшее
+        время
+      </p>
+      <button type="button" class="btn modal__success-btn" data-modal-close>
+        хорошо
+      </button>
     </div>
   </div>
 </div>
@@ -1166,6 +1198,10 @@
         </p>
 
         <small>©&nbsp;2026&nbsp;ООО&nbsp;"Прайм ЛогДВ"</small>
+
+        <a href="https://peremena.store" class="peremena">
+          <img src="./peremena-left.gif" width="209" height="113" alt="" />
+        </a>
       </div>
     </div>
   </div>

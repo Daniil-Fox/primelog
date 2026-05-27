@@ -40,8 +40,9 @@
   &__img {
     position: absolute;
     bottom: 0;
+    z-index: 3;
     right: 0;
-    height: 76.5rem;
+    height: 82rem;
     will-change: transform, opacity;
     @include mobile {
       height: 55rem;

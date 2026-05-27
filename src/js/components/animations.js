@@ -7,14 +7,11 @@ const prefersReducedMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)',
 ).matches;
 
-function getRevealTargets(section) {
-  const container = section.querySelector('.container');
-  if (container) {
-    return [...container.children];
-  }
-
-  return [...section.children].filter(
-    (el) => !el.classList.contains('visually-hidden'),
+function getRevealTarget(section) {
+  return (
+    section.querySelector('.container') ||
+    section.querySelector('.clients__marquee') ||
+    section
   );
 }
 
@@ -29,16 +26,35 @@ function initHeroAnimation() {
 
   if (prefersReducedMotion) return;
 
+  const isMobile = window.matchMedia('(max-width: 576px)').matches;
+
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from(title, { opacity: 0, y: 36, duration: 0.85 })
-    .from(text, { opacity: 0, y: 24, duration: 0.65 }, '-=0.45')
-    .from(btn, { opacity: 0, y: 18, duration: 0.55 }, '-=0.35')
+  tl.from(title, {
+    opacity: 0,
+    y: isMobile ? 20 : 36,
+    duration: isMobile ? 0.65 : 0.85,
+  })
+    .from(
+      text,
+      { opacity: 0, y: isMobile ? 14 : 24, duration: isMobile ? 0.5 : 0.65 },
+      '-=0.4',
+    )
+    .from(
+      btn,
+      { opacity: 0, y: isMobile ? 12 : 18, duration: isMobile ? 0.45 : 0.55 },
+      '-=0.3',
+    )
     .fromTo(
       img,
-      { x: '12%', opacity: 0 },
-      { x: 0, opacity: 1, duration: 1.15, ease: 'power3.out' },
-      '-=0.35',
+      { x: isMobile ? '8%' : '12%', opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: isMobile ? 0.85 : 1.15,
+        ease: 'power3.out',
+      },
+      '-=0.3',
     );
 }
 
@@ -46,24 +62,55 @@ function initSectionReveals() {
   if (prefersReducedMotion) return;
 
   const sections = gsap.utils.toArray('main > section:not(.hero)');
+  const mm = gsap.matchMedia();
 
-  sections.forEach((section) => {
-    const targets = getRevealTargets(section);
-    if (!targets.length) return;
+  mm.add(
+    {
+      isMobile: '(max-width: 576px)',
+      isDesktop: '(min-width: 577px)',
+    },
+    (context) => {
+      const { isMobile } = context.conditions;
+      const tweens = [];
 
-    gsap.from(targets, {
-      opacity: 0,
-      y: 48,
-      duration: 0.9,
-      stagger: 0.14,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 82%',
-        once: true,
-      },
-    });
-  });
+      sections.forEach((section) => {
+        const target = getRevealTarget(section);
+        if (!target) return;
+
+        const tween = gsap.fromTo(
+          target,
+          {
+            autoAlpha: 0,
+            y: isMobile ? 16 : 28,
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: isMobile ? 0.55 : 0.75,
+            ease: 'power2.out',
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: section,
+              start: isMobile ? 'top bottom' : 'top 90%',
+              once: true,
+            },
+          },
+        );
+
+        tweens.push(tween);
+      });
+
+      return () => {
+        tweens.forEach((tween) => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        });
+      };
+    },
+  );
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
 initHeroAnimation();

@@ -78,4 +78,38 @@
       text-decoration: underline;
     }
   }
+
+  &--sending {
+    pointer-events: none;
+
+    .form__field {
+      opacity: 0.55;
+    }
+
+    .form__btn {
+      position: relative;
+      color: transparent;
+      cursor: wait;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2.4rem;
+        height: 2.4rem;
+        margin: -1.2rem 0 0 -1.2rem;
+        border: 0.2rem solid rgba(255, 255, 255, 0.35);
+        border-top-color: var(--white);
+        border-radius: 50%;
+        animation: form-btn-spin 0.7s linear infinite;
+      }
+    }
+  }
+}
+
+@keyframes form-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

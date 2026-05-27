@@ -21,10 +21,11 @@ export class ServiceModal {
   }
 
   _template(data) {
+    const currentPath = location.origin + "/wp-content/themes/primelog/assets";
     return `
       <button class="btn-reset modal__close" data-modal-close>
         <svg width="26" height="26">
-          <use xlink:href="img/sprite.svg#cross"></use>
+          <use xlink:href="${currentPath}/img/sprite.svg#cross"></use>
         </svg>
       </button>
 

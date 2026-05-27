@@ -18,7 +18,9 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 3rem;
-
+    &:last-child {
+      min-width: 36rem;
+    }
     @include mobile {
       flex-direction: row;
       flex-wrap: wrap;

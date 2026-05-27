@@ -30,7 +30,7 @@
     margin-bottom: 5rem;
     @include mobile {
       order: 5;
-      margin-bottom: 3.5rem;
+      margin-bottom: 0rem;
     }
   }
   &__map {
@@ -43,6 +43,7 @@
     overflow: hidden;
     @include mobile {
       position: relative;
+      order: -1;
       width: auto;
       height: 53.6rem;
       margin-left: calc(-1 * var(--container-offset));

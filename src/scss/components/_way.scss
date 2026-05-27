@@ -1,3 +1,26 @@
+@keyframes way-dot-ripple {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translateX(-50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes way-dot-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(17, 141, 240, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 1.2rem rgba(17, 141, 240, 0);
+  }
+}
+
 .way {
   &:not(:first-child) {
     padding-bottom: 25rem;
@@ -125,6 +148,28 @@
       height: auto;
       background: none;
     }
+
+    &.is-active {
+      @include mobile {
+        z-index: 2;
+
+        .way__line-hint {
+          visibility: visible;
+          opacity: 1;
+        }
+
+        .way__line-capture::before {
+          background-color: var(--pr-blue-1);
+          animation: none;
+        }
+
+        .way__line-capture::after {
+          animation: none;
+          opacity: 0;
+        }
+      }
+    }
+
     &:not(:last-child) {
       &::after {
         content: "";
@@ -176,18 +221,35 @@
       text-align: center;
       white-space: unset;
       transform: none;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2rem;
+      height: 2rem;
+      border-radius: 100%;
+      background-color: var(--pr-blue-3);
+      z-index: 2;
+      animation: way-dot-glow 2s ease-out infinite;
+    }
 
-      &::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 2rem;
-        height: 2rem;
-        border-radius: 100%;
-        background-color: var(--pr-blue-3);
-      }
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 100%;
+      border: 0.2rem solid var(--pr-blue-1);
+      pointer-events: none;
+      z-index: 1;
+      transform: translateX(-50%);
+      animation: way-dot-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation-delay: 1s;
     }
   }
 
@@ -211,7 +273,27 @@
       visibility 0.4s;
 
     @include mobile {
-      display: none;
+      left: 50%;
+      right: unset;
+      top: 105%;
+      min-height: 17rem;
+      bottom: calc(100% + 1rem);
+      width: min(39.7rem, calc(100vw - 8rem));
+      padding: 3rem;
+      transform: translateX(-50%) translateY(0.8rem);
+    }
+  }
+
+  &__line-item.is-active .way__line-hint {
+    @include mobile {
+      transform: translateX(-20%) translateY(0);
+    }
+  }
+
+  &__line-item:last-child .way__line-hint {
+    @include mobile {
+      top: unset;
+      bottom: 105%;
     }
   }
 }

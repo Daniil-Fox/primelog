@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru" class="page">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="theme-color" content="#111111" />
+  <title>Прайм лог</title>
+  <link
+    rel="preload"
+    href="fonts/Avenir-Book.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="fonts/Avenir-Light.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="fonts/Avenir-Roman.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="fonts/Avenir-Medium.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="fonts/HandilPro-Medium.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link rel="stylesheet" href="css/vendor.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <script defer src="js/main.js"></script>
+
+  <script src="https://api-maps.yandex.ru/v3/?apikey=8c9bb3f5-07ef-4aa2-8a70-b84bc9e8879b
+&lang=ru_RU"></script>
+</head>
+
+
+  <body class="page__body">
+    <div class="site-container">
+      <header class="header">
+  <div class="container">
+    <div class="header__container">
+      <a href="#" class="header__logo">
+        <img src="./img/svg/logo.svg" width="150" height="55" alt="" />
+      </a>
+
+      <nav class="header__nav nav">
+        <ul>
+          <li>
+            <a href="#service">услуги</a>
+          </li>
+          <li>
+            <a href="#about">о&nbsp;нас</a>
+          </li>
+          <li>
+            <a href="#contacts">контакты</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="#cta" class="btn header__btn">оставить заявку</a>
+
+      <button
+        class="btn-reset burger"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        data-burger
+      >
+        <span class="burger__line"></span>
+      </button>
+    </div>
+    <div class="menu" data-menu>
+  <div class="menu__overlay" data-menu-overlay></div>
+  <div class="menu__body">
+    <nav class="nav menu__nav">
+      <ul>
+        <li>
+          <a href="#services" data-menu-item>услуги</a>
+        </li>
+        <li>
+          <a href="#about" data-menu-item>о&nbsp;нас</a>
+        </li>
+        <li>
+          <a href="#contacts" data-menu-item>контакты</a>
+        </li>
+      </ul>
+    </nav>
+    <button class="btn menu__btn">консультация</button>
+  </div>
+</div>
+
+  </div>
+</header>
+
+      <main class="main">
+        <section class="single general">
+          <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+            <div class="container">
+              <span>
+                <span><a href="#">Главная</a></span>
+                &gt;
+                <span class="breadcrumb_last" aria-current="page">Статья</span>
+              </span>
+            </div>
+          </nav>
+          <div class="container">
+            <figure class="single__cover">
+              <img src="./img/news/01.webp" width="1760" height="450" alt="" />
+            </figure>
+            <div class="content">
+              <time datetime="20.03.2026" class="single__date">20.03.2026</time>
+              <h1 class="h2 single__title">
+                Как выбрать способ доставки: море, авиа или авто?
+              </h1>
+
+              <p>
+                Выбор способа доставки — это всегда компромисс между скоростью,
+                стоимостью и характером груза. Ошибочное решение может
+                обернуться либо переплатой за ненужную срочность, либо срывом
+                сроков из-за излишней экономии. Разберём три основных вида
+                транспорта, чтобы вы могли принять взвешенное решение.
+              </p>
+              <p>
+                <strong>Автомобильные перевозки</strong>
+              </p>
+              <p>
+                Автотранспорт — оптимальный выбор для доставки по России и в
+                сопредельные страны. Это самый гибкий вариант: можно везти как
+                отдельной машиной, так и догрузом в попутную фуру, а
+                разнообразие типов транспорта — от газелей до рефрижераторов и
+                манипуляторов — позволяет подобрать решение точно под объём и
+                специфику груза. Плюсы: доставка «от двери до двери» без
+                дополнительных перегрузок, мобильность, возможность отправки в
+                день обращения. Сроки: от 1 до 14 дней в зависимости от
+                дальности.
+              </p>
+              <p><strong> Железнодорожные перевозки </strong></p>
+              <p>
+                Ж/Д — надёжный вариант для крупных партий на большие расстояния,
+                особенно по России. Позволяет перевозить значительные объёмы по
+                стабильному расписанию и меньше зависит от погодных условий, чем
+                авто. Подходит для контейнерных отправок, в том числе сборных,
+                когда скорость не является критичным фактором. Плюсы:
+                стабильность графика, высокая грузоподъёмность, меньшая
+                зависимость от погоды. Сроки: от 7 до 30 дней.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="blog">
+  <div class="container">
+    <div class="blog__header">
+      <h2 class="blog__title">Другие статьи</h2>
+    </div>
+
+    <div class="blog__items">
+      <article class="blog__item blog-card">
+        <div class="blog-card__img">
+          <img src="./img/blog/01.webp" width="542" height="500" alt="" />
+        </div>
+        <div class="blog-card__content">
+          <div class="blog-card__top">
+            <h3 class="p blog-card__title">
+              Как выбрать способ доставки: море, авиа или авто?
+            </h3>
+            <p class="blog-card__desc">
+              Сравниваем сроки, стоимость и риски — чтобы вы не переплачивали за
+              скорость и не теряли время на экономии
+            </p>
+          </div>
+          <a href="#" class="blog-card__btn btn btn_dark"> читать </a>
+        </div>
+      </article>
+
+      <article class="blog__item blog-card">
+        <div class="blog-card__img">
+          <img src="./img/blog/02.webp" width="542" height="500" alt="" />
+        </div>
+        <div class="blog-card__content">
+          <div class="blog-card__top">
+            <h3 class="p blog-card__title">
+              Таможенное оформление грузов из Китая: что нужно знать заранее
+            </h3>
+            <p class="blog-card__desc">
+              Какие документы подготовить, как считаются пошлины и как избежать
+              простоев на границе
+            </p>
+          </div>
+          <a href="#" class="blog-card__btn btn btn_dark"> читать </a>
+        </div>
+      </article>
+
+      <article class="blog__item blog-card">
+        <div class="blog-card__img">
+          <img src="./img/blog/03.webp" width="542" height="500" alt="" />
+        </div>
+        <div class="blog-card__content">
+          <div class="blog-card__top">
+            <h3 class="p blog-card__title">
+              Сборные грузы: как экономить на доставке небольших партий
+            </h3>
+            <p class="blog-card__desc">
+              Объясняем принцип LCL, рассказываем об упаковке и о том, сколько
+              можно сэкономить без потери в сроках
+            </p>
+          </div>
+          <a href="#" class="blog-card__btn btn btn_dark"> читать </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+      </main>
+      <footer class="footer">
+  <div class="container">
+    <div class="footer__container">
+      <div class="footer__col">
+        <address class="footer__item">
+          <p>Владивосток</p>
+          <p>
+            <a href="tel:+79147050252">+7 914 705 02 52</a>
+          </p>
+          <p>Партизанский&nbsp;проспект, 58, офис 13-14</p>
+        </address>
+        <address class="footer__item">
+          <p>Москва</p>
+          <p>
+            <a href="tel:+79146667676">+7 914 666 76 76</a>
+          </p>
+        </address>
+        <address class="footer__item">
+          <p>
+            <a href="mailto:primelog.dv@gmail.com">primelog.dv@gmail.com</a>
+          </p>
+        </address>
+      </div>
+
+      <div class="footer__col">
+        <address class="footer__item">
+          <p>Юридический адрес</p>
+          <p class="thin">
+            690002, Приморский край, г. Владивосток, Партизанский проспект,
+            д.58, офис 8
+          </p>
+        </address>
+        <address class="footer__item footer__item_short">
+          <p>ИНН</p>
+          <p class="thin">2536318134</p>
+        </address>
+        <address class="footer__item footer__item_short">
+          <p>ОГРН</p>
+          <p class="thin">1192536020600</p>
+        </address>
+      </div>
+
+      <nav class="footer__col footer__col_nav">
+        <ul>
+          <li>
+            <a href="#">Услуги</a>
+          </li>
+          <li>
+            <a href="#">О&nbsp;нас</a>
+          </li>
+          <li>
+            <a href="#">Контакты</a>
+          </li>
+          <li>
+            <a href="#">Политика конфиденциальности</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="thin">
+          Общество с&nbsp;Ограниченной Ответственностью «Прайм ЛогДВ»
+        </p>
+
+        <small>©&nbsp;2026&nbsp;ООО&nbsp;"Прайм ЛогДВ"</small>
+
+        <a href="https://peremena.store" class="peremena">
+          <img src="./peremena-left.gif" width="209" height="113" alt="" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.map = null;
+  const coords = [131.9077, 43.128532];
+  main();
+  async function main() {
+    await ymaps3.ready;
+    const {
+      YMap,
+      YMapDefaultSchemeLayer,
+      YMapDefaultFeaturesLayer,
+      YMapMarker,
+    } = ymaps3;
+
+    const marker = (feature) => {
+      const markerContainer = document.createElement("div");
+      markerContainer.classList.add("marker-container");
+
+      return new YMapMarker(
+        {
+          coordinates: coords,
+        },
+        markerContainer,
+      );
+    };
+
+    map = new YMap(
+      document.getElementById("map"),
+      {
+        location: {
+          center: coords,
+          zoom: 17,
+        },
+        showScaleInCopyrights: true,
+      },
+      [new YMapDefaultSchemeLayer({}), new YMapDefaultFeaturesLayer({})],
+    );
+    map.addChild(marker());
+  }
+</script>
+
+    </div>
+  </body>
+</html>

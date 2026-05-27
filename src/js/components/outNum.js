@@ -1,28 +1,33 @@
-const time = 2500;
-const step = 1;
+import gsap from 'gsap';
 
-export function outNum(num, elem) {
+const COUNTER_DURATION = 2.2;
+const COUNTER_EASE = 'power2.out';
+
+export function animateFigure(num, elem) {
   const target = Number(num);
-  if (!Number.isFinite(target) || !elem) return;
+  if (!Number.isFinite(target) || !elem) return null;
 
-  let n = Math.max(0, Math.round(target - 30));
-  const t = Math.max(16, Math.round(time / (target / step)));
+  const state = { value: 0 };
+  elem.textContent = '0';
 
-  const interval = setInterval(() => {
-    n += step;
-    if (n >= target) {
-      n = target;
-      clearInterval(interval);
-    }
-    elem.textContent = n;
-  }, t);
+  return gsap.to(state, {
+    value: target,
+    duration: COUNTER_DURATION,
+    ease: COUNTER_EASE,
+    onUpdate() {
+      elem.textContent = Math.round(state.value);
+    },
+    onComplete() {
+      elem.textContent = target;
+    },
+  });
 }
 
 function initFiguresCounter() {
-  const section = document.querySelector(".figures");
+  const section = document.querySelector('.figures');
   if (!section) return;
 
-  const items = section.querySelectorAll("[data-fig]");
+  const items = section.querySelectorAll('[data-fig]');
   let played = false;
 
   const observer = new IntersectionObserver(
@@ -30,9 +35,11 @@ function initFiguresCounter() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting || played) return;
         played = true;
-        items.forEach((elem) => {
-          outNum(elem.dataset.fig, elem.querySelector("span"));
+
+        items.forEach((item) => {
+          animateFigure(item.dataset.fig, item.querySelector('span'));
         });
+
         observer.disconnect();
       });
     },

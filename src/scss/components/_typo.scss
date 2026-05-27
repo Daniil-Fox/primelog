@@ -4,7 +4,7 @@ ul,
 ol {
   display: block;
   margin: 0;
-  font-weight: 350;
+  font-weight: 300;
   font-size: 2.2rem;
   line-height: 130%;
   color: var(--black);
@@ -12,6 +12,9 @@ ol {
   &:not(:last-child) {
     margin-bottom: 0.5em;
   }
+}
+strong {
+  font-weight: 500;
 }
 
 h1,
@@ -71,6 +74,14 @@ h4,
 
 .accent {
   color: var(--pr-blue-1);
+}
+
+time,
+.time {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 130%;
+  color: var(--grey4);
 }
 
 a {

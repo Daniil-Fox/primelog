@@ -1,3 +1,7 @@
+body.modal-open {
+  overflow: hidden;
+}
+
 .modal {
   position: fixed;
   left: 0;
@@ -16,6 +20,11 @@
   &.active {
     opacity: 1;
     pointer-events: all;
+
+    .modal__body_compact {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
   }
   &__subtitle {
     font-family: var(--font-family);
@@ -29,6 +38,10 @@
   &__title {
     &:not(:last-child) {
       margin-bottom: 3rem;
+    }
+
+    @include mobile {
+      font-size: 2.6rem;
     }
   }
   &__header {
@@ -44,11 +57,14 @@
     flex-wrap: wrap;
 
     counter-reset: items;
+    @include mobile {
+      flex-direction: column;
+    }
   }
   &__item {
     counter-increment: items;
-    flex-basis: calc(25% - 3rem);
-    flex-grow: 1;
+    flex-basis: calc(20% - 3rem);
+    flex: 1;
     padding: 5rem;
     background-color: var(--pr-blue-5);
     min-height: 32.4rem;
@@ -87,8 +103,8 @@
       width: 3.2rem;
       height: 3.2rem;
       padding: 0.8rem;
-      top: 2rem;
-      right: 2rem;
+      top: 1rem;
+      right: 1rem;
     }
     svg {
       width: 100%;
@@ -118,7 +134,7 @@
     padding: 8rem;
 
     background-image: url("./../img/modals/01.webp");
-    background-size: auto 46rem;
+    background-size: auto 48rem;
     background-repeat: no-repeat;
     background-position: top right;
 
@@ -132,5 +148,74 @@
   &__btn {
     width: 100%;
     max-width: 37rem;
+  }
+
+  &__body_compact {
+    max-width: 52rem;
+    padding: 5rem 4rem 4rem;
+    background-image: none;
+    text-align: center;
+    transform: translateY(1.6rem) scale(0.98);
+    opacity: 0;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .modal__close {
+      top: 2rem;
+      right: 2rem;
+    }
+  }
+
+  &_success {
+    .modal__success-icon {
+      width: 6.4rem;
+      height: 6.4rem;
+      margin: 0 auto 3rem;
+      border-radius: 50%;
+      background-color: var(--pr-blue-5);
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 1.4rem;
+        height: 2.4rem;
+        border: solid var(--pr-blue-1);
+        border-width: 0 0 0.35rem 0.35rem;
+        transform: translate(-55%, -60%) rotateZ(45deg) rotateY(180deg);
+      }
+    }
+
+    .modal__success-title {
+      margin: 0 0 1.5rem;
+      font-family: var(--second-family);
+      font-weight: 500;
+      font-size: 3.6rem;
+      line-height: 110%;
+      text-transform: uppercase;
+      color: var(--black);
+
+      @include mobile {
+        font-size: 2.8rem;
+      }
+    }
+
+    .modal__success-text {
+      margin: 0 auto 3.5rem;
+      max-width: 36rem;
+      font-weight: 350;
+      font-size: 1.8rem;
+      line-height: 140%;
+      color: var(--black);
+    }
+
+    .modal__success-btn {
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+    }
   }
 }

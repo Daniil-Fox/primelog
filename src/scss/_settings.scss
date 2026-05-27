@@ -42,7 +42,7 @@ a {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden; // если используете на сайте position: sticky - уберите эту настройку
+  // overflow: hidden; // если используете на сайте position: sticky - уберите эту настройку
 }
 .main {
   flex-grow: 1;
@@ -120,5 +120,13 @@ section:not(:first-child) {
 }
 
 section {
+  overflow: hidden;
   margin-bottom: 6rem;
+}
+
+.general {
+  padding: 15rem 0;
+  &:not(:last-child) {
+    padding-bottom: 0rem;
+  }
 }
